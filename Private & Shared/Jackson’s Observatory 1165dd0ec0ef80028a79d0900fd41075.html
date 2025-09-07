@@ -1,0 +1,691 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Jackson’s Observatory</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1165dd0e-c0ef-8002-8a79-d0900fd41075" class="page mono"><header><img class="page-cover-image" src="Jackson%E2%80%99s%20Observatory%201165dd0ec0ef80028a79d0900fd41075/Untitled_design_(3).png" style="object-position:center 14.12%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="Jackson%E2%80%99s%20Observatory%201165dd0ec0ef80028a79d0900fd41075/Space_Cowboy_(2).png"/></div><h1 class="page-title">Jackson’s Observatory</h1><p class="page-description"></p></header><div class="page-body"><div id="1165dd0e-c0ef-805a-8769-c1be257a6c05" class="column-list"><div id="1165dd0e-c0ef-80cb-a899-d1786c536c52" style="width:15.000000000000002%" class="column"><figure id="1165dd0e-c0ef-80c7-83c1-d54832c34127" class="link-to-page"><a href="https://www.notion.so/Space-1165dd0ec0ef80c783c1d54832c34127?pvs=21"><span class="icon">🌌</span>Space</a></figure></div><div id="1165dd0e-c0ef-80ec-be28-db192aec4d15" style="width:20%" class="column"><figure id="1165dd0e-c0ef-8082-82cf-d9b8c4acf109" class="link-to-page"><a href="https://www.notion.so/Science-1165dd0ec0ef808282cfd9b8c4acf109?pvs=21"><span class="icon">🔭</span>Science</a></figure></div><div id="1165dd0e-c0ef-8056-bfd3-fceb4dd925e4" style="width:20%" class="column"><figure id="1165dd0e-c0ef-80d0-82d8-f838020dfb7e" class="link-to-page"><a href="https://www.notion.so/Gallery-1165dd0ec0ef80d082d8f838020dfb7e?pvs=21"><span class="icon">📸</span>Gallery</a></figure></div><div id="1165dd0e-c0ef-8094-ac6c-cacff8adf814" style="width:20%" class="column"><figure id="1165dd0e-c0ef-8068-9888-e8b85b931e5a" class="link-to-page"><a href="https://www.notion.so/Missions-1165dd0ec0ef80689888e8b85b931e5a?pvs=21"><span class="icon">🚀</span>Missions</a></figure></div><div id="11e5dd0e-c0ef-805a-90ce-f538badea68e" style="width:25%" class="column"><figure id="11e5dd0e-c0ef-8001-b61e-dfe6b1dc2541" class="link-to-page"><a href="https://www.notion.so/Mathematics-11e5dd0ec0ef8001b61edfe6b1dc2541?pvs=21"><span class="icon">📝</span>Mathematics</a></figure></div></div><div id="1165dd0e-c0ef-80c1-87e4-ed47a96e1e78" class="column-list"><div id="f89f6caa-7188-4469-9456-849a13c52eb6" style="width:56.52173913043478%" class="column"><div id="1165dd0e-c0ef-8039-a500-cac6b510df54" class="collection-content"><h4 class="collection-title">Posts!</h4><table class="collection-content"><thead><tr><th><span class="icon property-icon"><div data-testid="/icons/font_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/font_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/font_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Name</th><th><span class="icon property-icon"><div data-testid="/icons/formula_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/formula_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/formula_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Formula</th><th><span class="icon property-icon"><div data-testid="/icons/calendar_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/calendar_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/calendar_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Published Date</th><th><span class="icon property-icon"><div data-testid="/icons/list_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/list_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/list_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Tags</th></tr></thead><tbody><tr id="b3986420-8ca2-4078-a736-07a4863b8b13"><td class="cell-title"><a href="https://www.notion.so/New-Article-CERN-What-to-do-When-You-Visit-my-Experience-in-Switzerland-b39864208ca24078a73607a4863b8b13?pvs=21"><span class="icon">🎉</span>New Article: CERN! What to do When You Visit + my Experience in Switzerland!</a></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@June 10, 2025</time></td><td class="cell-DoLO"><span class="selected-value select-value-color-blue">Current</span><span class="selected-value select-value-color-orange">Science</span></td></tr></tbody></table><br/><br/></div><p id="1a15dd0e-c0ef-80bb-936b-e9130d53c4a2" class="">
+</p></div><div id="691b060a-b448-487b-a84c-6f022c82eeac" style="width:43.47826086956526%" class="column"><p id="1175dd0e-c0ef-807e-a6d4-fafcbe4bb7d7" class="">About me:</p><hr id="1175dd0e-c0ef-80df-86d2-d5b778df1b45"/><figure id="1a15dd0e-c0ef-8078-9e9d-e1c4f553c124"><div class="source"><a href="https://gravatar.com/jacksonramsdell28">https://gravatar.com/jacksonramsdell28</a></div></figure></div></div><div id="1165dd0e-c0ef-80b4-8dae-fecc0c5ec859" class="collection-content"><h4 class="collection-title">Posts!</h4><table class="collection-content"><thead><tr><th><span class="icon property-icon"><div data-testid="/icons/font_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/font_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/font_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Name</th><th><span class="icon property-icon"><div data-testid="/icons/list_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/list_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/list_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Tags</th><th><span class="icon property-icon"><div data-testid="/icons/formula_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/formula_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/formula_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Formula</th><th><span class="icon property-icon"><div data-testid="/icons/calendar_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/calendar_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/calendar_gray.svg?mode=light) no-repeat center;background-color:rgba(71, 70, 68, 0.6);fill:rgba(71, 70, 68, 0.6)"></div></span>Published Date</th></tr></thead><tbody><tr id="2335dd0e-c0ef-80f5-bf12-f59d270430d8"><td class="cell-title"><a href="https://www.notion.so/Night-Sky-Guide-July-2025-2335dd0ec0ef80f5bf12f59d270430d8?pvs=21"><span class="icon">🌌</span>Night Sky Guide: July 2025</a></td><td class="cell-DoLO"></td><td class="cell-mOj`">✅</td><td class="cell-RejW"></td></tr><tr id="b3986420-8ca2-4078-a736-07a4863b8b13"><td class="cell-title"><a href="https://www.notion.so/New-Article-CERN-What-to-do-When-You-Visit-my-Experience-in-Switzerland-b39864208ca24078a73607a4863b8b13?pvs=21"><span class="icon">🎉</span>New Article: CERN! What to do When You Visit + my Experience in Switzerland!</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-blue">Current</span><span class="selected-value select-value-color-orange">Science</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@June 10, 2025</time></td></tr><tr id="22b5dd0e-c0ef-80f3-a4c1-fadacc888e40"><td class="cell-title"><a href="https://www.notion.so/June-Night-Sky-Guide-2025-22b5dd0ec0ef80f3a4c1fadacc888e40?pvs=21"><span class="icon">🚀</span>June Night Sky Guide (2025)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@June 1, 2025</time></td></tr><tr id="22b5dd0e-c0ef-8046-9661-f867dd81e2d6"><td class="cell-title"><a href="https://www.notion.so/May-2024-Archive-Solar-Storms-22b5dd0ec0ef80469661f867dd81e2d6?pvs=21">May 2024 Archive: Solar Storms</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-orange">Science</span><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@May 15, 2025</time></td></tr><tr id="1f85dd0e-c0ef-80d9-94b1-e2a3880614e0"><td class="cell-title"><a href="https://www.notion.so/May-Night-Sky-Guide-2025-1f85dd0ec0ef80d994b1e2a3880614e0?pvs=21"><span class="icon">🌠</span>May Night Sky Guide (2025)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@May 2, 2025</time></td></tr><tr id="eb2e8a10-450d-4a13-bd48-e00589103b85"><td class="cell-title"><a href="https://www.notion.so/April-Night-Sky-Guide-2025-eb2e8a10450d4a13bd48e00589103b85?pvs=21"><span class="icon">✨</span>April Night Sky Guide (2025)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@April 4, 2025</time></td></tr><tr id="1a55dd0e-c0ef-80f7-b98c-eb9d6a7cce9a"><td class="cell-title"><a href="https://www.notion.so/March-Night-Sky-Guide-2025-1a55dd0ec0ef80f7b98ceb9d6a7cce9a?pvs=21"><span class="icon">🌠</span>March Night Sky Guide (2025)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@March 2, 2025</time></td></tr><tr id="1a15dd0e-c0ef-8047-8535-fddc54044f42"><td class="cell-title"><a href="https://www.notion.so/ANNOUNCMENT-1a15dd0ec0ef80478535fddc54044f42?pvs=21">ANNOUNCMENT!</a></td><td class="cell-DoLO"></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@February 21, 2025</time></td></tr><tr id="1955dd0e-c0ef-8009-97c8-e1950d17e40c"><td class="cell-title"><a href="https://www.notion.so/Asteroid-2024-YR4-Risk-Information-and-More-1955dd0ec0ef800997c8e1950d17e40c?pvs=21"><span class="icon">🪨</span>Asteroid 2024 YR4: Risk, Information, and More</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@February 5, 2025</time></td></tr><tr id="1a05dd0e-c0ef-8039-b944-db2687b69818"><td class="cell-title"><a href="https://www.notion.so/February-Night-Sky-Guide-2025-1a05dd0ec0ef8039b944db2687b69818?pvs=21"><span class="icon">🌟</span>February Night Sky Guide (2025)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@February 2, 2025</time></td></tr><tr id="15d5dd0e-c0ef-8067-b1a4-de0cc8ed02bd"><td class="cell-title"><a href="https://www.notion.so/Scientific-Activities-Science-at-Home-15d5dd0ec0ef8067b1a4de0cc8ed02bd?pvs=21"><span class="icon">🪨</span>Scientific Activities, Science at Home</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-orange">Science</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@January 27, 2025</time></td></tr><tr id="c1022c22-8549-461e-af00-e64e2689a03c"><td class="cell-title"><a href="https://www.notion.so/IB-Mathematics-AA-Internal-Assessment-23-pages-IB-score-not-applicable-c1022c228549461eaf00e64e2689a03c?pvs=21"><span class="icon">📝</span>IB Mathematics AA Internal Assessment (23 pages,  IB score not applicable)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-purple">Mathematics</span><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@January 19, 2025</time></td></tr><tr id="1575dd0e-c0ef-80c0-9e27-c848d5fced7e"><td class="cell-title"><a href="https://www.notion.so/ANNOUNCEMENT-December-2024-January-2025-1575dd0ec0ef80c09e27c848d5fced7e?pvs=21"><span class="icon">‼️</span>ANNOUNCEMENT(December 2024 - January 2025)</a></td><td class="cell-DoLO"></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@December 26, 2024</time></td></tr><tr id="1505dd0e-c0ef-80e6-8b0e-dea2ba5db852"><td class="cell-title"><a href="https://www.notion.so/December-Night-Sky-2024-1505dd0ec0ef80e68b0edea2ba5db852?pvs=21"><span class="icon">🌌</span>December Night Sky (2024)</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@December 1, 2024</time></td></tr><tr id="14d5dd0e-c0ef-8002-9700-c39b2810afc7"><td class="cell-title"><a href="https://www.notion.so/Europa-Clipper-Update-14d5dd0ec0ef80029700c39b2810afc7?pvs=21"><span class="icon">🚀</span>Europa Clipper Update!</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-default">Missions</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@November 29, 2024</time></td></tr><tr id="1415dd0e-c0ef-808b-889b-d88fb74dd4d0"><td class="cell-title"><a href="https://www.notion.so/The-Language-of-Stars-Summary-of-Stellar-Classification-1415dd0ec0ef808b889bd88fb74dd4d0?pvs=21"><span class="icon">🌌</span>The Language of Stars: Summary of Stellar Classification</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@November 19, 2024</time></td></tr><tr id="1315dd0e-c0ef-8067-82a0-f114544d6178"><td class="cell-title"><a href="https://www.notion.so/November-Night-Sky-2024-1315dd0ec0ef806782a0f114544d6178?pvs=21"><span class="icon">🌌</span>November Night Sky ( 2024 )</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@November 2, 2024 23:31</time></td></tr><tr id="12b5dd0e-c0ef-800f-b3eb-e354bf8382da"><td class="cell-title"><a href="https://www.notion.so/Happy-Halloween-the-Spookiest-Exoplanets-Discovered-to-Date-12b5dd0ec0ef800fb3ebe354bf8382da?pvs=21"><span class="icon">🎃</span>Happy Halloween: the Spookiest Exoplanets Discovered to Date!</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@October 25, 2024</time></td></tr><tr id="11d5dd0e-c0ef-8043-bb9d-e7fe97c49038"><td class="cell-title"><a href="https://www.notion.so/The-Exciting-History-of-Math-s-Greatest-Concepts-11d5dd0ec0ef8043bb9de7fe97c49038?pvs=21"><span class="icon">📝</span>The Exciting History of Math’s Greatest Concepts!</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-purple">Mathematics</span><span class="selected-value select-value-color-orange">Science</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@October 12, 2024 19:23</time></td></tr><tr id="1185dd0e-c0ef-8046-a480-c7132f36cbd8"><td class="cell-title"><a href="https://www.notion.so/A-Discussion-of-the-Habitability-of-Large-Rocky-Exoplanets-1185dd0ec0ef8046a480c7132f36cbd8?pvs=21"><span class="icon">🌌</span>A Discussion of the Habitability of Large, Rocky Exoplanets!</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-orange">Science</span><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@October 7, 2024 9:00</time></td></tr><tr id="3a852d86-7bda-4da9-8eff-35400e94bc56"><td class="cell-title"><a href="https://www.notion.so/NASA-s-Europa-Clipper-Mission-3a852d867bda4da98eff35400e94bc56?pvs=21"><span class="icon">🚀</span>NASA’s Europa Clipper Mission</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-default">Missions</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@October 6, 2024 0:24</time></td></tr><tr id="ae82afe3-5424-46a9-9d07-4ce26594360f"><td class="cell-title"><a href="https://www.notion.so/Introduction-2024-25-Year-ae82afe3542446a99d074ce26594360f?pvs=21"><span class="icon">‼️</span>Introduction, 2024-25 Year</a></td><td class="cell-DoLO"></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@October 5, 2024 18:34</time></td></tr><tr id="d275c43f-27b5-4149-a160-7c1d1f4d7723"><td class="cell-title"><a href="https://www.notion.so/October-Night-Sky-2024-d275c43f27b54149a1607c1d1f4d7723?pvs=21"><span class="icon">🌌</span>October Night Sky ( 2024 )</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span></td><td class="cell-mOj`">✅</td><td class="cell-RejW"><time>@October 1, 2024</time></td></tr><tr id="aa537812-a5d6-4d66-b801-8287ed28d054"><td class="cell-title"><a href="https://www.notion.so/New-Article-Telescopes-A-Deeper-Look-aa537812a5d64d66b8018287ed28d054?pvs=21">New Article: Telescopes, A Deeper Look</a></td><td class="cell-DoLO"></td><td class="cell-mOj`">✅</td><td class="cell-RejW"></td></tr><tr id="1d55dd0e-c0ef-8050-b6e9-e2832dea2fe1"><td class="cell-title"><a href="https://www.notion.so/T-Coronae-Borealis-Imminent-Supernova-Which-YOU-can-see-1d55dd0ec0ef8050b6e9e2832dea2fe1?pvs=21">T Coronae Borealis, Imminent Supernova Which YOU can see!</a></td><td class="cell-DoLO"><span class="selected-value select-value-color-yellow">Space</span><span class="selected-value select-value-color-gray">Unfinished</span></td><td class="cell-mOj`">❌</td><td class="cell-RejW"></td></tr></tbody></table><br/><br/></div><ul id="1a15dd0e-c0ef-80c9-b705-f32f00a10aa1" class="toggle"><li><details open=""><summary>Space, Science and Mathematics!</summary><ul id="4a2280d6-cd45-4488-89da-a72a65db4562" class="toggle"><li><details open=""><summary>UNFINISHED!</summary><h3 id="11f5dd0e-c0ef-808d-9f8f-c43960bf1c56" class="">JOIN THE <mark class="highlight-blue">NEWSLETTER</mark>: receive <mark class="highlight-blue">EXCLUSIVE</mark> monthly articles!:</h3><div id="8d6f6c86-11cc-4aa0-8fa4-f45e4ab55710" class="column-list"><div id="2ccb579c-d51f-49e8-bdc7-3b2086422e01" style="width:50%" class="column"><figure id="12f5dd0e-c0ef-806a-b98f-e981b770cfa3" class="image" style="text-align:center"><a href="Jackson%E2%80%99s%20Observatory%201165dd0ec0ef80028a79d0900fd41075/image.png"><img style="width:192px" src="Jackson%E2%80%99s%20Observatory%201165dd0ec0ef80028a79d0900fd41075/image.png"/></a></figure><figure id="1175dd0e-c0ef-804c-ae8b-c95c84b4150c" class="link-to-page"><a href="https://www.notion.so/Polls-and-Surveys-1175dd0ec0ef804cae8bc95c84b4150c?pvs=21">Polls and Surveys!</a></figure></div><div id="2f42122b-dbcc-4388-b383-817b04594a1d" style="width:50%" class="column"><figure id="12f5dd0e-c0ef-80fd-bbf3-ca4d2d0f634e" class="image"><a href="Jackson%E2%80%99s%20Observatory%201165dd0ec0ef80028a79d0900fd41075/Image_-_square.jpg"><img style="width:288px" src="Jackson%E2%80%99s%20Observatory%201165dd0ec0ef80028a79d0900fd41075/Image_-_square.jpg"/></a></figure></div></div></details></li></ul></details></li></ul><p id="12f5dd0e-c0ef-809b-b621-d99d9c212e5f" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
